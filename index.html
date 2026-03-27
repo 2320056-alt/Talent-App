@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Talent-App · Reynosa, Tamaulipas</title>
+<link href="https://fonts.googleapis.com/css2?family=Cabinet+Grotesk:wght@400;500;700;800;900&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --c0:#e0f7ff;
+  --c1:#b3efff;
+  --c2:#5dd9f8;
+  --c3:#00c6f0;
+  --c4:#00a8d6;
+  --c5:#0086b3;
+  --c6:#005f85;
+  --dark:#002f45;
+  --darker:#001e2e;
+  --white:#f0faff;
+  --accent:#ffe066;
+  --accent2:#ffd700;
+  --muted:#3a7a9c;
+  --vivid:#00e5ff;
+  --vivid2:#ff6ec7;
+  --vivid3:#a259ff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Instrument Sans',sans-serif;background:var(--c0);color:var(--dark);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:.7rem 2.5rem;background:rgba(0,47,69,0.97);backdrop-filter:blur(18px);border-bottom:2px solid var(--vivid);box-shadow:0 2px 24px rgba(0,230,255,.18)}
+.logo-area{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.logo-img{width:52px;height:52px;border-radius:50%;background:#001e2e;padding:4px;border:2px solid var(--accent2);box-shadow:0 0 16px rgba(255,215,0,.35);object-fit:contain}
+/* SVG logo brújula inline */
+.logo-svg-wrap{width:52px;height:52px;flex-shrink:0}
+.logo-name{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:1.25rem;color:var(--accent);letter-spacing:-.03em;line-height:1}
+.logo-sub{font-size:.65rem;color:var(--c2);font-weight:500;letter-spacing:.04em}
+.nav-links{display:flex;gap:1.6rem;list-style:none}
+.nav-links a{text-decoration:none;color:var(--c2);font-size:.82rem;font-weight:600;transition:color .2s;letter-spacing:.02em}
+.nav-links a:hover{color:var(--accent)}
+.pill-btn{background:linear-gradient(135deg,var(--vivid),var(--c4));color:#001e2e;padding:.5rem 1.3rem;border-radius:50px;font-size:.8rem;font-weight:700;text-decoration:none;transition:all .2s;box-shadow:0 4px 16px rgba(0,230,255,.3)}
+.pill-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,230,255,.45)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:3rem;padding:7rem 3rem 3rem;position:relative;overflow:hidden;background:linear-gradient(135deg,#001e2e 0%,#003a55 60%,#004d70 100%)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);animation:drift 8s ease-in-out infinite;pointer-events:none}
+.blob1{width:500px;height:500px;background:rgba(0,230,255,.18);top:-10%;right:-5%;animation-delay:0s}
+.blob2{width:350px;height:350px;background:rgba(0,168,214,.22);bottom:5%;left:-8%;animation-delay:3s}
+.blob3{width:250px;height:250px;background:rgba(255,224,102,.12);top:50%;right:20%;animation-delay:1.5s}
+.blob4{width:200px;height:200px;background:rgba(162,89,255,.13);top:30%;left:30%;animation-delay:2s}
+.hero-tag{display:inline-flex;align-items:center;gap:.5rem;background:rgba(0,230,255,.15);color:var(--vivid);font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.45rem 1.1rem;border-radius:50px;margin-bottom:1.5rem;border:1px solid rgba(0,230,255,.4);animation:fadeUp .5s ease both}
+.tag-dot{width:7px;height:7px;border-radius:50%;background:var(--vivid);animation:blink 1.4s infinite;box-shadow:0 0 8px var(--vivid)}
+.hero-h1{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:clamp(2.6rem,5vw,4.5rem);line-height:1.02;letter-spacing:-.05em;color:#fff;animation:fadeUp .5s .08s ease both}
+.hero-h1 mark{background:linear-gradient(135deg,var(--vivid),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{margin-top:1.4rem;font-size:.97rem;color:rgba(179,239,255,.8);line-height:1.8;max-width:460px;animation:fadeUp .5s .16s ease both}
+.hero-btns{margin-top:2.2rem;display:flex;gap:1rem;flex-wrap:wrap;animation:fadeUp .5s .24s ease both}
+.btn-sky{background:linear-gradient(135deg,var(--vivid),var(--c4));color:#001e2e;padding:.85rem 2rem;border-radius:50px;text-decoration:none;font-weight:700;font-size:.9rem;box-shadow:0 8px 24px rgba(0,230,255,.4);transition:transform .2s,box-shadow .2s}
+.btn-sky:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(0,230,255,.55)}
+.btn-ghost{background:transparent;color:#fff;padding:.85rem 2rem;border-radius:50px;border:2px solid rgba(0,230,255,.5);text-decoration:none;font-weight:600;font-size:.9rem;transition:all .2s}
+.btn-ghost:hover{background:rgba(0,230,255,.12);border-color:var(--vivid)}
+.hero-stats{margin-top:2.8rem;display:flex;gap:2rem;flex-wrap:wrap;animation:fadeUp .5s .32s ease both}
+.stat-num{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:1.9rem;color:var(--vivid);letter-spacing:-.04em;text-shadow:0 0 20px rgba(0,230,255,.4)}
+.stat-label{font-size:.76rem;color:rgba(179,239,255,.7);margin-top:.1rem}
+
+/* PHONE */
+.phone-wrap{display:flex;justify-content:center;align-items:center;animation:fadeIn .8s .2s ease both;position:relative}
+.phone{width:230px;border-radius:36px;background:linear-gradient(160deg,#001e2e,var(--c6));padding:10px;box-shadow:0 30px 80px rgba(0,47,69,.7),0 0 0 2px var(--vivid),0 0 40px rgba(0,230,255,.2);animation:float 4s ease-in-out infinite}
+.phone-screen{background:var(--c0);border-radius:28px;overflow:hidden;padding:1.2rem 1rem;min-height:400px}
+.screen-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.screen-logo-area{display:flex;align-items:center;gap:.4rem}
+.screen-logo{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:.85rem;color:var(--dark)}
+.screen-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--vivid),var(--c4))}
+.screen-search{background:white;border-radius:12px;padding:.55rem .85rem;font-size:.7rem;color:var(--muted);border:1px solid var(--c1);margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem}
+.screen-card{background:white;border-radius:14px;padding:.85rem;margin-bottom:.65rem;border:1px solid rgba(0,198,240,.18)}
+.sc-tag{display:inline-block;background:var(--c1);color:var(--c6);font-size:.58rem;font-weight:700;padding:.18rem .5rem;border-radius:50px;margin-bottom:.35rem}
+.sc-title{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.76rem;color:var(--dark)}
+.sc-sub{font-size:.62rem;color:var(--muted);margin-top:.12rem}
+.sc-bar{height:4px;background:var(--c1);border-radius:4px;margin-top:.5rem;overflow:hidden}
+.sc-fill{height:100%;background:linear-gradient(90deg,var(--vivid),var(--c4));border-radius:4px}
+.fchip{position:absolute;background:rgba(0,47,69,.95);color:var(--vivid);font-size:.7rem;font-weight:700;padding:.45rem .9rem;border-radius:50px;box-shadow:0 4px 20px rgba(0,230,255,.25);white-space:nowrap;border:1px solid rgba(0,230,255,.35)}
+.fchip1{top:5%;right:-14%;animation:float 3s 0s ease-in-out infinite}
+.fchip2{bottom:22%;left:-22%;animation:float 3s .7s ease-in-out infinite}
+.fchip3{bottom:5%;right:-8%;animation:float 3s 1.3s ease-in-out infinite}
+
+/* SECTIONS */
+.wrap{max-width:1200px;margin:0 auto;padding:6rem 3rem}
+.sec-tag{font-size:.68rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--c4);margin-bottom:.5rem}
+.sec-h2{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:clamp(1.9rem,3.5vw,2.8rem);letter-spacing:-.04em;color:var(--dark);line-height:1.1;margin-bottom:.9rem}
+.sec-p{color:var(--muted);font-size:.96rem;line-height:1.75;max-width:520px;margin-bottom:2.8rem}
+
+/* AUDIENCE */
+.aud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:1.1rem}
+.aud-card{background:white;border-radius:20px;padding:1.6rem;border:1px solid rgba(0,198,240,.18);transition:transform .25s,box-shadow .25s;position:relative;overflow:hidden}
+.aud-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--vivid),var(--accent));transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.aud-card:hover::after{transform:scaleX(1)}
+.aud-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,198,240,.14)}
+.aud-icon{font-size:2rem;margin-bottom:.9rem}
+.aud-card h3{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.95rem;color:var(--dark);margin-bottom:.4rem}
+.aud-card p{font-size:.82rem;color:var(--muted);line-height:1.65}
+
+/* SCHOOLS */
+.schools-section{background:linear-gradient(160deg,#001e2e 0%,#004060 100%);padding:6rem 3rem;position:relative;overflow:hidden}
+.schools-section::before{content:'';position:absolute;top:-20%;right:-10%;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(0,230,255,.12) 0%,transparent 70%)}
+.schools-inner{max-width:1200px;margin:0 auto}
+.schools-section .sec-tag{color:var(--vivid)}
+.schools-section .sec-h2{color:white}
+.schools-section .sec-p{color:rgba(179,239,255,.65)}
+.tabs{display:flex;gap:.5rem;margin-bottom:2rem;flex-wrap:wrap}
+.tab{background:rgba(255,255,255,.07);color:rgba(255,255,255,.6);padding:.5rem 1.2rem;border-radius:50px;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .2s;border:1px solid rgba(255,255,255,.1)}
+.tab.active,.tab:hover{background:linear-gradient(135deg,var(--vivid),var(--c4));color:#001e2e;border-color:transparent}
+.schools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(285px,1fr));gap:1.1rem}
+.school-card{background:rgba(255,255,255,.06);border:1px solid rgba(0,230,255,.2);border-radius:18px;overflow:hidden;transition:background .25s,transform .25s}
+.school-card:hover{background:rgba(0,230,255,.08);transform:translateY(-3px)}
+.school-card-header{padding:1.4rem;cursor:pointer}
+.school-address{display:flex;align-items:flex-start;gap:.4rem;font-size:.71rem;color:rgba(179,239,255,.65);margin-bottom:.6rem;line-height:1.4}
+.school-card-header h3{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.97rem;color:white;margin-bottom:.35rem}
+.school-card-header p{font-size:.79rem;color:rgba(240,250,255,.5);line-height:1.6;margin-bottom:.7rem}
+.school-badge{display:inline-block;font-size:.63rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.22rem .7rem;border-radius:50px;margin-bottom:.7rem}
+.badge-pub{background:rgba(0,230,255,.2);color:var(--vivid);border:1px solid rgba(0,230,255,.35)}
+.badge-priv{background:rgba(255,224,102,.15);color:#ffe066;border:1px solid rgba(255,224,102,.3)}
+.badge-uni{background:rgba(162,89,255,.2);color:#c4a0ff;border:1px solid rgba(162,89,255,.3)}
+.school-meta{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.meta-tag{background:rgba(255,255,255,.07);color:rgba(240,250,255,.6);font-size:.67rem;padding:.2rem .6rem;border-radius:50px}
+.expand-btn{display:flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:700;color:var(--vivid);cursor:pointer}
+.expand-btn .arrow{transition:transform .3s;display:inline-block}
+.school-card.open .arrow{transform:rotate(180deg)}
+.school-card-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.school-card.open .school-card-body{max-height:1200px}
+.school-card-body-inner{padding:0 1.4rem 1.4rem}
+.programs-title{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--vivid);margin-bottom:.6rem}
+.program-list{display:flex;flex-direction:column;gap:.4rem}
+.program-item{display:flex;align-items:flex-start;gap:.6rem;background:rgba(255,255,255,.05);border-radius:10px;padding:.55rem .75rem;border:1px solid rgba(0,230,255,.1)}
+.prog-icon{font-size:.88rem;flex-shrink:0;margin-top:.05rem}
+.prog-text{font-size:.77rem;color:rgba(240,250,255,.78);line-height:1.4}
+.prog-text strong{color:white;display:block;font-size:.79rem}
+.divider-line{height:1px;background:rgba(0,230,255,.13);margin:.85rem 0}
+.school-map-wrap{margin-bottom:.9rem;border-radius:12px;overflow:hidden;border:1px solid rgba(0,230,255,.2)}
+.school-map-wrap iframe{width:100%;height:175px;border:0;display:block}
+.map-link{display:inline-flex;align-items:center;gap:.35rem;background:rgba(0,230,255,.18);color:var(--vivid);font-size:.71rem;font-weight:600;padding:.33rem .8rem;border-radius:50px;text-decoration:none;margin-bottom:.8rem;border:1px solid rgba(0,230,255,.3);transition:background .2s}
+.map-link:hover{background:rgba(0,230,255,.3)}
+
+/* QUIZ SECTION */
+.quiz-section{background:linear-gradient(135deg,#e0f7ff 0%,#b3efff 50%,#e8f4ff 100%);padding:6rem 3rem}
+.quiz-inner{max-width:860px;margin:0 auto}
+.quiz-box{background:white;border-radius:28px;padding:2.5rem;border:2px solid rgba(0,198,240,.3);box-shadow:0 20px 60px rgba(0,168,214,.12)}
+.quiz-progress-bar{height:8px;background:var(--c1);border-radius:8px;margin-bottom:2rem;overflow:hidden}
+.quiz-progress-fill{height:100%;background:linear-gradient(90deg,var(--vivid),var(--accent));border-radius:8px;transition:width .4s ease}
+.quiz-step{display:none}
+.quiz-step.active{display:block}
+.quiz-q-num{font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--c4);margin-bottom:.5rem}
+.quiz-question{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:1.25rem;color:var(--dark);line-height:1.3;margin-bottom:1.6rem}
+.quiz-options{display:flex;flex-direction:column;gap:.75rem}
+.quiz-opt{display:flex;align-items:center;gap:.9rem;background:var(--c0);border:2px solid rgba(0,198,240,.2);border-radius:14px;padding:1rem 1.2rem;cursor:pointer;transition:all .2s;text-align:left}
+.quiz-opt:hover{background:rgba(0,198,240,.12);border-color:var(--c3);transform:translateX(4px)}
+.quiz-opt.selected{background:linear-gradient(135deg,rgba(0,230,255,.15),rgba(0,168,214,.1));border-color:var(--c4);box-shadow:0 4px 16px rgba(0,198,240,.2)}
+.opt-icon{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--c1),rgba(0,198,240,.2));display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.opt-text{font-size:.88rem;color:var(--dark);font-weight:500;line-height:1.4}
+.quiz-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2rem}
+.quiz-btn-back{background:transparent;border:2px solid var(--c3);color:var(--c5);padding:.65rem 1.5rem;border-radius:50px;font-weight:600;font-size:.85rem;cursor:pointer;transition:all .2s}
+.quiz-btn-back:hover{background:var(--c1)}
+.quiz-btn-next{background:linear-gradient(135deg,var(--vivid),var(--c4));color:#001e2e;border:none;padding:.7rem 2rem;border-radius:50px;font-weight:700;font-size:.88rem;cursor:pointer;transition:all .2s;box-shadow:0 6px 18px rgba(0,198,240,.3)}
+.quiz-btn-next:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,198,240,.45)}
+.quiz-btn-next:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.quiz-counter{font-size:.78rem;color:var(--muted);font-weight:500}
+/* Results */
+.quiz-result{display:none;text-align:center}
+.quiz-result.active{display:block}
+.result-icon{font-size:4rem;margin-bottom:1rem;animation:float 3s ease-in-out infinite}
+.result-title{font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:1.8rem;color:var(--dark);margin-bottom:.5rem}
+.result-subtitle{font-size:.95rem;color:var(--muted);margin-bottom:1.8rem;line-height:1.65}
+.result-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.9rem;margin-bottom:1.8rem;text-align:left}
+.result-card{background:linear-gradient(135deg,rgba(0,230,255,.08),rgba(0,168,214,.06));border:1px solid rgba(0,198,240,.25);border-radius:16px;padding:1.1rem}
+.result-card h4{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.92rem;color:var(--dark);margin-bottom:.3rem;display:flex;align-items:center;gap:.4rem}
+.result-card p{font-size:.78rem;color:var(--muted);line-height:1.5}
+.result-match{font-size:.7rem;font-weight:700;color:var(--c4);background:var(--c1);padding:.15rem .55rem;border-radius:50px;margin-left:auto}
+.quiz-restart-btn{background:var(--dark);color:var(--vivid);border:none;padding:.75rem 2rem;border-radius:50px;font-weight:700;font-size:.9rem;cursor:pointer;transition:all .2s;margin-top:.5rem}
+.quiz-restart-btn:hover{background:var(--c5);transform:translateY(-2px)}
+
+/* FEATURES */
+.features-section{background:linear-gradient(160deg,#e0f7ff,#f5fdff);padding:6rem 3rem}
+.feat-inner{max-width:1200px;margin:0 auto}
+.feat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(275px,1fr));gap:1.1rem}
+.feat-card{background:white;border-radius:20px;border:1px solid rgba(0,198,240,.18);transition:transform .25s,box-shadow .25s;overflow:hidden}
+.feat-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,198,240,.13)}
+.feat-card-header{padding:1.6rem 1.6rem .9rem;cursor:pointer}
+.feat-icon{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,var(--c1),rgba(0,198,240,.25));display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:.9rem;border:1px solid rgba(0,198,240,.3);box-shadow:0 4px 12px rgba(0,198,240,.15)}
+.feat-card h3{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.95rem;color:var(--dark);margin-bottom:.45rem}
+.feat-card .feat-desc{font-size:.81rem;color:var(--muted);line-height:1.65}
+.feat-expand-btn{display:flex;align-items:center;gap:.4rem;font-size:.74rem;font-weight:700;color:var(--c4);padding:.15rem 1.6rem .9rem;cursor:pointer}
+.feat-expand-btn .farrow{transition:transform .3s;display:inline-block}
+.feat-card.fopen .farrow{transform:rotate(180deg)}
+.feat-card-body{max-height:0;overflow:hidden;transition:max-height .5s ease}
+.feat-card.fopen .feat-card-body{max-height:900px}
+.feat-body-inner{padding:.8rem 1.6rem 1.4rem;border-top:1px solid rgba(0,198,240,.1)}
+.feat-items{display:flex;flex-direction:column;gap:.5rem}
+.feat-item{display:flex;align-items:flex-start;gap:.65rem}
+.feat-item-dot{width:7px;height:7px;border-radius:50%;background:linear-gradient(135deg,var(--vivid),var(--c4));flex-shrink:0;margin-top:.33rem;box-shadow:0 0 6px rgba(0,230,255,.4)}
+.feat-item p{font-size:.8rem;color:var(--muted);line-height:1.5}
+.feat-map-wrap{margin:1rem 0;border-radius:14px;overflow:hidden;border:1px solid rgba(0,198,240,.22)}
+.feat-map-wrap iframe{width:100%;height:290px;border:0;display:block}
+.map-controls{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}
+.map-ctrl-btn{background:var(--c1);color:var(--c6);border:1px solid rgba(0,198,240,.3);padding:.38rem .85rem;border-radius:50px;font-size:.73rem;font-weight:600;cursor:pointer;transition:all .2s}
+.map-ctrl-btn:hover,.map-ctrl-btn.active{background:linear-gradient(135deg,var(--vivid),var(--c4));color:#001e2e;border-color:transparent}
+
+/* TEAM */
+.team-section{padding:6rem 3rem;max-width:1200px;margin:0 auto;text-align:center}
+.team-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:1.2rem;margin-top:2.5rem}
+.team-card{background:white;border-radius:20px;padding:1.8rem 2rem;border:1px solid rgba(0,198,240,.2);min-width:185px;transition:transform .25s,box-shadow .25s}
+.team-card:hover{transform:translateY(-5px);box-shadow:0 14px 36px rgba(0,198,240,.15)}
+.t-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--vivid),var(--c4));display:flex;align-items:center;justify-content:center;font-family:'Cabinet Grotesk',sans-serif;font-weight:900;font-size:1.05rem;color:#001e2e;margin:0 auto .9rem;box-shadow:0 6px 20px rgba(0,230,255,.35)}
+.team-card h4{font-family:'Cabinet Grotesk',sans-serif;font-weight:800;font-size:.9rem;color:var(--dark)}
+.team-card span{font-size:.74rem;color:var(--muted)}
+
+footer{background:var(--darker);color:rgba(179,239,255,.5);text-align:center;padding:2.2rem 2rem;font-size:.82rem;border-top:2px solid rgba(0,230,255,.18)}
+footer strong{color:var(--vivid)}
+
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-20px) scale(1.05)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+@media(max-width:900px){
+.hero{grid-template-columns:1fr;padding-top:7rem;text-align:center}
+.hero-sub{margin:1.2rem auto 0}
+.hero-btns{justify-content:center}
+.hero-stats{justify-content:center}
+.phone-wrap{display:none}
+nav{padding:.8rem 1.3rem}
+.nav-links{display:none}
+.wrap,.features-section,.schools-section,.quiz-section{padding:4rem 1.3rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo-area" href="#">
+    <!-- Logo brújula SVG inline, replicando el diseño de la imagen -->
+    <svg class="logo-svg-wrap" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="26" r="25" fill="#001e2e" stroke="#c9a84c" stroke-width="2"/>
+      <circle cx="26" cy="26" r="19" fill="none" stroke="#c9a84c" stroke-width="1.2"/>
+      <!-- Rosa de los vientos -->
+      <line x1="26" y1="9" x2="26" y2="43" stroke="#e8e0c8" stroke-width="1.2"/>
+      <line x1="9" y1="26" x2="43" y2="26" stroke="#e8e0c8" stroke-width="1.2"/>
+      <polygon points="26,9 24.2,20 27.8,20" fill="#e8e0c8"/>
+      <polygon points="26,43 24.2,32 27.8,32" fill="#c9a84c"/>
+      <polygon points="9,26 20,24.2 20,27.8" fill="#c9a84c"/>
+      <polygon points="43,26 32,24.2 32,27.8" fill="#e8e0c8"/>
+      <!-- Diagonales -->
+      <line x1="14" y1="14" x2="38" y2="38" stroke="#e8e0c8" stroke-width=".7" stroke-dasharray="2,2"/>
+      <line x1="38" y1="14" x2="14" y2="38" stroke="#e8e0c8" stroke-width=".7" stroke-dasharray="2,2"/>
+      <circle cx="26" cy="26" r="2.5" fill="#c9a84c"/>
+      <!-- Iconos pequeños -->
+      <!-- Birrete arriba -->
+      <text x="26" y="17" text-anchor="middle" font-size="6" fill="#e8e0c8">🎓</text>
+      <!-- Cohete NW -->
+      <text x="15" y="21" text-anchor="middle" font-size="5" fill="#c9a84c">🚀</text>
+      <!-- Libros NE -->
+      <text x="37" y="21" text-anchor="middle" font-size="5" fill="#c9a84c">📚</text>
+      <!-- Tienda SW -->
+      <text x="15" y="36" text-anchor="middle" font-size="5" fill="#c9a84c">🏪</text>
+      <!-- Paleta SE -->
+      <text x="37" y="36" text-anchor="middle" font-size="5" fill="#c9a84c">🎨</text>
+      <!-- W E -->
+      <text x="10.5" y="27.5" text-anchor="middle" font-size="4.5" fill="#e8e0c8" font-weight="bold">W</text>
+      <text x="41.5" y="27.5" text-anchor="middle" font-size="4.5" fill="#e8e0c8" font-weight="bold">E</text>
+      <text x="26" y="41" text-anchor="middle" font-size="4.5" fill="#e8e0c8" font-weight="bold">S</text>
+    </svg>
+    <div>
+      <div class="logo-name">Talent-App</div>
+      <div class="logo-sub">Reynosa, Tamaulipas</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#publico">¿Para quién?</a></li>
+    <li><a href="#planteles">Planteles</a></li>
+    <li><a href="#quiz">Test Vocacional</a></li>
+    <li><a href="#funciones">Funciones</a></li>
+    <li><a href="#equipo">Equipo</a></li>
+  </ul>
+  <a class="pill-btn" href="#quiz">🧩 Hacer test →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="blob blob1"></div><div class="blob blob2"></div><div class="blob blob3"></div><div class="blob blob4"></div>
+  <div style="position:relative;z-index:1">
+    <div class="hero-tag"><span class="tag-dot"></span>Reynosa, Tamaulipas · Módulo V 602-B</div>
+    <h1 class="hero-h1">Tu brújula para el<br><mark>futuro académico</mark></h1>
+    <p class="hero-sub">Talent-App centraliza toda la oferta educativa de Reynosa: prepas, universidades, test vocacional interactivo, mapas y asesoría — todo en un solo lugar, gratis.</p>
+    <div class="hero-btns">
+      <a href="#quiz" class="btn-sky">🧩 Hacer test vocacional →</a>
+      <a href="#planteles" class="btn-ghost">📍 Ver planteles</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">29+</span><span class="stat-label">Universidades</span></div>
+      <div class="stat"><span class="stat-num">22+</span><span class="stat-label">Preparatorias</span></div>
+      <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Gratis</span></div>
+    </div>
+  </div>
+  <div class="phone-wrap" style="position:relative;z-index:1">
+    <div class="fchip fchip1">🧩 Test vocacional</div>
+    <div class="fchip fchip2">📍 Mapas interactivos</div>
+    <div class="fchip fchip3">💬 Asesoría en vivo</div>
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="screen-header">
+          <div class="screen-logo-area">
+            <svg width="22" height="22" viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="25" fill="#001e2e" stroke="#c9a84c" stroke-width="2"/><circle cx="26" cy="26" r="19" fill="none" stroke="#c9a84c" stroke-width="1.2"/><line x1="26" y1="9" x2="26" y2="43" stroke="#e8e0c8" stroke-width="1.5"/><line x1="9" y1="26" x2="43" y2="26" stroke="#e8e0c8" stroke-width="1.5"/><circle cx="26" cy="26" r="2.5" fill="#c9a84c"/><text x="26" y="17" text-anchor="middle" font-size="7" fill="#e8e0c8">🎓</text></svg>
+            <div class="screen-logo">Talent-App</div>
+          </div>
+          <div class="screen-avatar"></div>
+        </div>
+        <div class="screen-search">🔍 Buscar plantel en Reynosa…</div>
+        <div class="screen-card"><span class="sc-tag">🏛 Univ. Pública</span><div class="sc-title">UAT · Unidad Reynosa-Rhode</div><div class="sc-sub">Carr. Reynosa-San Fernando · Becas</div><div class="sc-bar"><div class="sc-fill" style="width:88%"></div></div></div>
+        <div class="screen-card"><span class="sc-tag" style="background:#fef3c7;color:#92400e">🏫 Prepa Pública</span><div class="sc-title">CBTis No. 7 · Reynosa</div><div class="sc-sub">Naranjos 65, José de Escandón · Gratis</div><div class="sc-bar"><div class="sc-fill" style="width:72%"></div></div></div>
+        <div class="screen-card"><span class="sc-tag" style="background:#e8d5ff;color:#5b21b6">🎓 Univ. Privada</span><div class="sc-title">TecMilenio · Campus Reynosa</div><div class="sc-sub">Carr. a Mty Km. 199 · Becas disponibles</div><div class="sc-bar"><div class="sc-fill" style="width:65%"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARA QUIÉN -->
+<section id="publico">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="sec-tag">¿Para quién es?</p>
+      <h2 class="sec-h2">Para toda la comunidad educativa de Reynosa</h2>
+      <p class="sec-p">Sin importar en qué etapa de vida estés, Talent-App tiene algo diseñado para ti.</p>
+    </div>
+    <div class="aud-grid reveal">
+      <div class="aud-card"><div class="aud-icon">🎒</div><h3>Estudiantes de secundaria</h3><p>Que están por elegir preparatoria y necesitan orientación sobre opciones públicas y privadas en Reynosa.</p></div>
+      <div class="aud-card"><div class="aud-icon">📚</div><h3>Alumnos de preparatoria</h3><p>Próximos a elegir universidad — compara UAT, UVM, TecMilenio, UMAN y más, lado a lado.</p></div>
+      <div class="aud-card"><div class="aud-icon">🎓</div><h3>Universitarios</h3><p>Que consideran cambiar de carrera, cursar especialización o posgrado en la oferta de Reynosa.</p></div>
+      <div class="aud-card"><div class="aud-icon">👨‍👩‍👧</div><h3>Padres de familia</h3><p>Que desean acompañar a sus hijos con información confiable sobre costos, becas y requisitos.</p></div>
+      <div class="aud-card"><div class="aud-icon">🧑‍🏫</div><h3>Orientadores educativos</h3><p>Psicólogos y asesores escolares que necesitan recursos actualizados sobre la oferta local.</p></div>
+      <div class="aud-card"><div class="aud-icon">🌎</div><h3>Público en general</h3><p>Cualquier persona interesada en conocer la oferta educativa completa de Reynosa, desde bachillerato hasta posgrado.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PLANTELES -->
+<section class="schools-section" id="planteles">
+  <div class="schools-inner">
+    <div class="reveal">
+      <p class="sec-tag">Directorio Reynosa</p>
+      <h2 class="sec-h2">Planteles educativos en Reynosa, Tam.</h2>
+      <p class="sec-p">Toca cualquier plantel para ver su dirección, mapa, carreras y especialidades.</p>
+    </div>
+    <div class="tabs reveal">
+      <button class="tab active" onclick="filterSchools('all',this)">Todos</button>
+      <button class="tab" onclick="filterSchools('pub',this)">🏛 Prepas Públicas</button>
+      <button class="tab" onclick="filterSchools('priv',this)">🏫 Prepas Privadas</button>
+      <button class="tab" onclick="filterSchools('uni',this)">🎓 Universidades</button>
+    </div>
+    <div class="schools-grid" id="schoolsGrid">
+      <div class="school-card" data-cat="pub" onclick="toggleCard(this)">
+        <div class="school-card-header">
+          <span class="school-badge badge-pub">🏛 Prepa Pública</span>
+          <h3>CBTis No. 7</h3>
+          <div class="school-address"><span>📍</span><span>Naranjos 65, Col. José de Escandón, 88680 Reynosa · Tel: (899) 920-3541</span></div>
+          <p>Bachillerato tecnológico bivalente SEP. Más de 40 años formando técnicos.</p>
+          <div class="school-meta"><span class="meta-tag">💰 Gratuita</span><span class="meta-tag">🎯 SEP</span><span class="meta-tag">Lun-Vie 7am-8pm</span></div>
+          <div class="expand-btn">Ver mapa y especialidades <span class="arrow">▼</span></div>
+        </div>
+        <div class="school-card-body"><div class="school-card-body-inner">
+          <div class="school-map-wrap"><iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3aOU&q=CBTis+No+7+Reynosa+Tamaulipas" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="map-link" href="https://maps.google.com/?q=Naranjos+65+Jose+de+Escandon+Reynosa" target="_blank">🗺️ Abrir en Google Maps</a>
+          <div class="programs-title">Especialidades técnicas</div>
+          <div class="program-list">
+            <div class="program-item"><span class="prog-icon">📊</span><div class="prog-text"><strong>Contabilidad</strong>Gestión finaciera, auditoría y control de impuestos.</div></div>
+            <div class="program-item"><span class="prog-icon">⚡</span><div class="prog-text"><strong>Electrónica</strong>Circuitos, sistemas digitales y reparación de equipos.</div></div>
+            <div class="program-item"><span class="prog-icon">🤖</span><div class="prog-text"><strong>Mecatrónica</strong>Automización, robótica y sistemas inteligentes.</div></div>
+            <div class="program-item"><span class="prog-icon">🔬</span><div class="prog-text"><strong>Laboratorista Clínico</strong>Análisis de muestras y diagnóstico médico.</div></div>
+            <div class="program-item"><span class="prog-icon">🏨</span><div class="prog-text"><strong>Servicio de Hospedaje</strong>Gestión hotelera y ateción al turista.</div></div>
+            <div class="program-item"><span class="prog-icon">🍳</span><div class="prog-text"><strong>Preparació de Alimentos y Bebidas</strong>Gastronomía, nutrición y servicios de cocina.</div></div>
+            <div class="program-item"><span class="prog-icon">☀️</span><div class="prog-text"><strong>Fuentes Alternas de Energía</strong>Sistemas solares, eólicos y sustentabilidad.</div></div>
+            <div class="program-item"><span class="prog-icon">⚙️</span><div class="prog-text"><strong>Mecánica Industrial</strong>Mantenimiento de maquinaria y procesos fabriles.</div></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="school-card" data-cat="pub" onclick="toggleCard(this)">
+        <div class="school-card-header">
+          <span class="school-badge badge-pub">🏛 Prepa Pública</span>
+          <h3>CONALEP No. 129</h3>
+          <div class="school-address"><span>📍</span><span>Prol. Londres S/N, Col. La Cañada, 88700 Reynosa · Tel: (899) 924-4219</span></div>
+          <p>Título de Técnico Bachiller. Vinculación con la industria maquiladora de Reynosa.</p>
+          <div class="school-meta"><span class="meta-tag">💰 Gratuita</span><span class="meta-tag">🔧 Técnica</span><span class="meta-tag">🎓 Becas</span></div>
+          <div class="expand-btn">Ver mapa y carreras <span class="arrow">▼</span></div>
+        </div>
+        <div class="school-card-body"><div class="school-card-body-inner">
+          <div class="school-map-wrap"><iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3aOU&q=CONALEP+129+Reynosa+Tamaulipas" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="map-link" href="https://maps.google.com/?q=Prolongacion+Londres+SN+La+Canada+Reynosa" target="_blank">🗺️ Abrir en Google Maps</a>
+          <div class="programs-title">Carreras técnicas</div>
+          <div class="program-list">
+            <div class="program-item"><span class="prog-icon">⚙️</span><div class="prog-text"><strong>Electromecánica Industrial</strong>Mantenimiento de maquinaria, automatismos y CNC.</div></div>
+            <div class="program-item"><span class="prog-icon">💻</span><div class="prog-text"><strong>Informática</strong>Soporte técnico, redes y administración de sistemas.</div></div>
+            <div class="program-item"><span class="prog-icon">🚗</span><div class="prog-text"><strong>Autotransporte</strong>Motor, transmisión, frenos y sistemas eléctricos.</div></div>
+            <div class="program-item"><span class="prog-icon">💻</span><div class="prog-text"><strong>Fuentes Alternas de Energía</strong>Instalación y operación de sistemas sustentables.</div></div>
+            <div class="program-item"><span class="prog-icon">💻</span><div class="prog-text"><strong>Asistente de Directivo</strong>Gestión administrativa, agendas y relaciones públicas.</div></div>
+            <div class="program-item"><span class="prog-icon">💻</span><div class="prog-text"><strong>Mantenimiento de Sistemas Electrónicos</strong>Reparación y control de equipos.</div></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="school-card" data-cat="pub" onclick="toggleCard(this)">
+        <div class="school-card-header">
+          <span class="school-badge badge-pub">🏛 Prepa Pública</span>
+          <h3>COBAT · Reynosa</h3>
+          <div class="school-address"><span>📍</span><span>COBAT 07: Burgos 1117, Col. Rev. Obrera · Tel: (899) 955-1101 · Múltiples planteles</span></div>
+          <p>Colegio de Bachilleres de Tamaulipas. Bachillerato general propedéutico.</p>
+          <div class="school-meta"><span class="meta-tag">💰 Gratuita</span><span class="meta-tag">📍 Varios planteles</span></div>
+          <div class="expand-btn">Ver mapa y planteles <span class="arrow">▼</span></div>
+        </div>
+        <div class="school-card-body"><div class="school-card-body-inner">
+          <div class="school-map-wrap"><iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3aOU&q=COBAT+07+Reynosa+Tamaulipas" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="map-link" href="https://maps.google.com/?q=Burgos+1117+Revolucion+Obrera+Reynosa" target="_blank">🗺️ Abrir en Google Maps</a>
+          <div class="programs-title">Planteles en Reynosa</div>
+          <div class="program-list">
+            <div class="program-item"><span class="prog-icon">📍</span><div class="prog-text"><strong>COBAT 03 · Zona Centro</strong>Bachillerato general, turno matutino y vespertino.</div></div>
+            <div class="program-item"><span class="prog-icon">📍</span><div class="prog-text"><strong>COBAT 07 · Col. Rev. Obrera</strong>Bachillerato general con talleres extracurriculares.</div></div>
+            <div class="program-item"><span class="prog-icon">📍</span><div class="prog-text"><strong>COBAT 26 · Col. Aztlán</strong>Enfoque en ciencias y humanidades.</div></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="school-card" data-cat="pub" onclick="toggleCard(this)">
+        <div class="school-card-header">
+          <span class="school-badge badge-priv">🏫 Prepa Pública</span>
+          <h3>ITACE</h3>
+          <div class="school-address"><span class="addr-icon">📍</span><span>Instituto Tamaulipeco de Capacitación para el Empleo — Reynosa, Tamaulipas</span></div>
+          <p>Bachillerato Militarizado con talleres artísticos, deportivos y técnicos en Reynosa.</p>
+          <div class="school-meta"><span class="meta-tag">💳 Colegiatura</span><span class="meta-tag">📍 Reynosa</span><span class="meta-tag">🎓 Becas</span></div>
+          <div class="expand-btn">Ver mapa y oferta <span class="arrow">▼</span></div>
+        </div>
+        <div class="school-card-body"><div class="school-card-body-inner">
+          <div class="school-map-wrap"><iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3aOU&q=ITACE+Preparatoria+Reynosa+Tamaulipas" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="map-link" href="https://maps.google.com/?q=ITACE+Preparatoria+Reynosa+Tamaulipas" target="_blank">🗺️ Abrir en Google Maps</a>
+          <div class="programs-title">Bachillerato</div>
+          <div class="program-list">
+            <div class="program-item"><span class="prog-icon">🛡️</span><div class="prog-text"><strong>CiberSeguridad</strong>Protección de redes,datos y sistemas contra ataques digitales.</div></div>
+            <div class="program-item"><span class="prog-icon">🤖</span><div class="prog-text"><strong>Inteligencia Artificial</strong>Creación de sistemas autónomos y algoritmos de aprendizaje.</div></div>
+            <div class="program-item"><span class="prog-icon">🔌</span><div class="prog-text"><strong>Semiconductores y Microelectrónica</strong>Diseño y ensamble de circuitos y microcomponentes electrónicos.</div></div>
+            <div class="program-item"><span class="prog-icon">🖥️</span><div class="prog-text"><strong>Logística</strong>Gestión eficientes de suministros, transporte y distribución de bienes.</div></div>
+            <div class="program-item"><span class="prog-icon">🚗</span><div class="prog-text"><strong>Mantenimiento Automotriz</strong>Diagnóstico y reparación de sistemas mecánicos y electrónicos vehiculares.</div></div>
+            <div class="program-item"><span class="prog-icon">⚙️</span><div class="prog-text"><strong>Mantenimiento Industrial</strong>Optimización y cuidado de maquinaria y procesos de producción.</div></div>
+            <div class="program-item"><span class="prog-icon">🎨</span><div class="prog-text"><strong>Diseño Gráfico</strong>Comunicación visual, identidad de marca y creación de contenido digital.</div></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="school-card" data-cat="priv" onclick="toggleCard(this)">
+        <div class="school-card-header">
+          <span class="school-badge badge-priv">🏫 Prepa Privada</span>
+          <h3>Prepa TecMilenio Reynosa</h3>
+          <div class="school-address"><span>📍</span><span>Carr. a Monterrey Km. 199 No. 640, Fracc. Paseo Residencial · Tel: (899) 970-5300</span></div>
+          <p>Bachillerato innovador con rutas vocacionales, Python e IA. Instalaciones de primer nivel.</p>
+          <div class="school-meta"><span class="meta-tag">🤖 IA & Tech</span><span class="meta-tag">🎓 Becas</span></div>
+          <div class="expand-btn">Ver mapa y rutas <span class="arrow">▼</span></div>
+        </div>
+        <div class="school-card-body"><div class="school-card-body-inner">
+          <div class="school-map-wrap"><iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3aOU&q=Tecmilenio+campus+Reynosa+Carretera+a+Monterrey" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="map-link" href="https://maps.google.com/?q=26.0398942,-98.4196981" target="_blank">🗺️ Abrir en Google Maps</a>
+          <div class="programs-title">Rutas exploratorias vocacionales</div>
+          <div class="program-list">
+            <div class="program-item"><span class="prog-icon">🤖</span><div class="prog-text"><strong>Tecnología e IA</strong>Python, Machine Learning y desarrollo de apps.</div></div>
+            <div class="program-item"><span class="prog-icon">🏥</span><div class="prog-text"><strong>Salud y Bienestar</strong>Nutrición, anatomía y primeros auxilios avanzados.</div></div>
+            <div class="program-item"><span class="prog-icon">💼</span><div class="prog-text"><strong>Negocios y Emprendimiento</strong>Plan de negocios, marketing digital y finanzas.</div></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="school-card" data-cat="uni" onclick="toggleCard(this)">
+        <div class="school-card-header">
+          <span class="school-badge badge-uni">🎓 Universidad Pública</span>
+          <h3>UAT · Unidad Reynosa-Rhode</h3>
+          <div class="school-address"><span>📍</span><span>Carr. Reynosa-San Fernando, Col. Arcoíris, 88779 · Tel: (899) 921-3300</span></div>
+          <p>Principal universidad pública de Reynosa. ★ 4.5/5 · Becas PRONABES disponibles.</p>
+          <div class="school-meta"><span class="meta-tag">💰 Pública</span><span class="meta-tag">🎓 Becas</span><span class="meta-tag">★ 4.5</span></div>
+          <div class="expand-btn">Ver mapa y licenciaturas <span class="arrow">▼</span></div>
+        </div>
+        <div class="school-card-body"><div class="school-card-body-inner">
+          <div class="school-map-wrap"><iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3aOU&q=Universidad+Autonoma+de+Tamaulipas+Reynosa+Rhode" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="map-link" href="https://maps.google.com/?q=26.0285345,-98.2756183" target="_blank">🗺️ Abrir en Google Maps</a>
+          <div class="programs-title">Facultades y licenciaturas</div>
+          <div class="program-list">
+            <div class="program-item"><span class="prog-icon">⚖️</span><div class="prog-text"><strong>Derecho</strong>Práctica en despachos y juzgados de Reynosa.</div></div>
+            <div class="program-item"><span class="prog-icon">⚙️</span><div class="prog-text"><strong>Ingeniería Industrial</strong>Manufactura, calidad y producción.</div></div>
+            <div class="program-item"><span class="prog-icon">💊</span><div class="prog-text"><strong>Medicina</strong>6 años con internado. Clínica propia en campus.</div></div>
+            <div class="program-item"><span class="prog-icon">📊</span><div class="prog-text"><strong>Contaduría Pública</strong>Fiscal, auditoría y finanzas corporativas.</div></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="school-card" data-cat="uni" onclick="toggleCard(this)">
+        <div class="school-card-header">
+          <span class="school-badge badge-uni">🎓 Universidad Privada</span>
+          <h3>UVM Campus Reynosa</h3>
+          <div class="school-address"><span>📍</span><span>Laredo 1107, Col. La Laguna, 88760 Reynosa · Tel: 800-000-0886 · ★ 4.3/5</span></div>
+          <p>Universidad del Valle de México. Becas hasta 50% disponibles.</p>
+          <div class="school-meta"><span class="meta-tag">💳 Privada</span><span class="meta-tag">🎓 Becas</span><span class="meta-tag">★ 4.3</span></div>
+          <div class="expand-btn">Ver mapa y carreras <span class="arrow">▼</span></div>
+        </div>
+        <div class="school-card-body"><div class="school-card-body-inner">
+          <div class="school-map-wrap"><iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3aOU&q=UVM+Campus+Reynosa+Laredo+La+Laguna" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="map-link" href="https://maps.google.com/?q=26.056102,-98.2799248" target="_blank">🗺️ Abrir en Google Maps</a>
+          <div class="programs-title">Licenciaturas destacadas</div>
+          <div class="program-list">
+            <div class="program-item"><span class="prog-icon">💊</span><div class="prog-text"><strong>Enfermería y Fisioterapia</strong>Salud clínica y rehabilitación.</div></div>
+            <div class="program-item"><span class="prog-icon">🖥️</span><div class="prog-text"><strong>Ingeniería en Sistemas</strong>Software, ciberseguridad y cloud.</div></div>
+            <div class="program-item"><span class="prog-icon">📢</span><div class="prog-text"><strong>Mercadotecnia</strong>Marketing digital y negocios internacionales.</div></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="school-card" data-cat="uni" onclick="toggleCard(this)">
+        <div class="school-card-header">
+          <span class="school-badge badge-uni">🎓 Universidad Privada</span>
+          <h3>TecMilenio Campus Reynosa</h3>
+          <div class="school-address"><span>📍</span><span>Carr. a Monterrey Km. 199 No. 640, 88715 Reynosa · Tel: (899) 970-5300 · ★ 4.4/5</span></div>
+          <p>Tecnológico de Monterrey. Innovación, IA y modalidad flexible.</p>
+          <div class="school-meta"><span class="meta-tag">🤖 IA & Data</span><span class="meta-tag">🎓 Becas</span><span class="meta-tag">★ 4.4</span></div>
+          <div class="expand-btn">Ver mapa y carreras <span class="arrow">▼</span></div>
+        </div>
+        <div class="school-card-body"><div class="school-card-body-inner">
+          <div class="school-map-wrap"><iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3aOU&q=Tecmilenio+campus+Reynosa" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="map-link" href="https://maps.google.com/?q=26.0398942,-98.4196981" target="_blank">🗺️ Abrir en Google Maps</a>
+          <div class="programs-title">Carreras de vanguardia</div>
+          <div class="program-list">
+            <div class="program-item"><span class="prog-icon">📊</span><div class="prog-text"><strong>Ing. en Ciencia de Datos e IA</strong>Machine learning, big data y analítica.</div></div>
+            <div class="program-item"><span class="prog-icon">🔒</span><div class="prog-text"><strong>Ing. en Ciberseguridad</strong>Hacking ético y protección de datos.</div></div>
+            <div class="program-item"><span class="prog-icon">💼</span><div class="prog-text"><strong>Negocios Internacionales</strong>Finanzas y emprendimiento global.</div></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="school-card" data-cat="uni" onclick="toggleCard(this)">
+        <div class="school-card-header">
+          <span class="school-badge badge-uni">🎓 Universidad Privada</span>
+          <h3>UMAN · Univ. México Americana del Norte</h3>
+          <div class="school-address"><span>📍</span><span>C. 1 SN, INFONAVIT Anzaldúas, 88640 Reynosa · Tel: (899) 922-2086 · ★ 4.1</span></div>
+          <p>4 campus en Reynosa. Licenciaturas y posgrados con fuerte presencia local.</p>
+          <div class="school-meta"><span class="meta-tag">💳 Privada</span><span class="meta-tag">📍 4 campus</span><span class="meta-tag">🎓 Posgrado</span></div>
+          <div class="expand-btn">Ver mapa y carreras <span class="arrow">▼</span></div>
+        </div>
+        <div class="school-card-body"><div class="school-card-body-inner">
+          <div class="school-map-wrap"><iframe src="https://www.google.com/maps/embed/v1/place?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU3aOU&q=Universidad+Mexico+Americana+del+Norte+Reynosa" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <a class="map-link" href="https://maps.google.com/?q=26.076851,-98.272282" target="_blank">🗺️ Abrir en Google Maps</a>
+          <div class="programs-title">Licenciaturas y posgrados</div>
+          <div class="program-list">
+            <div class="program-item"><span class="prog-icon">🦷</span><div class="prog-text"><strong>Odontología</strong>Clínica dental propia. Prácticas desde 1er semestre.</div></div>
+            <div class="program-item"><span class="prog-icon">⚖️</span><div class="prog-text"><strong>Derecho</strong>Civil, mercantil, familiar y penal.</div></div>
+            <div class="program-item"><span class="prog-icon">🎓</span><div class="prog-text"><strong>Maestrías</strong>Educación, Derecho y Administración.</div></div>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CUESTIONARIO VOCACIONAL -->
+<section class="quiz-section" id="quiz">
+  <div class="quiz-inner">
+    <div class="reveal" style="text-align:center;margin-bottom:2.5rem">
+      <p class="sec-tag" style="justify-content:center;display:flex">🧩 Test vocacional</p>
+      <h2 class="sec-h2" style="text-align:center">¿Cuál es tu camino?</h2>
+      <p class="sec-p" style="text-align:center;margin:0 auto 0">Responde 10 preguntas y descubre las carreras y planteles de Reynosa que mejor se adaptan a tu perfil.</p>
+    </div>
+    <div class="quiz-box reveal">
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgress" style="width:10%"></div></div>
+
+      <!-- PREGUNTA 1 -->
+      <div class="quiz-step active" id="q1">
+        <div class="quiz-q-num">Pregunta 1 de 10</div>
+        <div class="quiz-question">¿Qué actividad disfrutas más en tu tiempo libre?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="selectOpt(this,'tech')"><div class="opt-icon">💻</div><div class="opt-text">Programar, jugar videojuegos o armar gadgets</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'health')"><div class="opt-icon">🏃</div><div class="opt-text">Hacer deporte, cuidar tu cuerpo o ayudar a otros cuando se sienten mal</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'biz')"><div class="opt-icon">💡</div><div class="opt-text">Emprender, organizar eventos o vender algo</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'arts')"><div class="opt-icon">🎨</div><div class="opt-text">Dibujar, tocar un instrumento, actuar o crear contenido</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'social')"><div class="opt-icon">🤝</div><div class="opt-text">Hablar con personas, ayudar, enseñar o escuchar</div></div>
+        </div>
+        <div class="quiz-nav"><div></div><div class="quiz-counter">1 / 10</div><button class="quiz-btn-next" onclick="nextQ(2)" id="btn1" disabled>Siguiente →</button></div>
+      </div>
+
+      <!-- PREGUNTA 2 -->
+      <div class="quiz-step" id="q2">
+        <div class="quiz-q-num">Pregunta 2 de 10</div>
+        <div class="quiz-question">En la escuela, ¿en qué materia te va mejor o más disfrutas?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="selectOpt(this,'tech')"><div class="opt-icon">📐</div><div class="opt-text">Matemáticas, Física o Informática</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'health')"><div class="opt-icon">🧬</div><div class="opt-text">Biología o Química</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'biz')"><div class="opt-icon">📊</div><div class="opt-text">Economía, Contabilidad o Administración</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'arts')"><div class="opt-icon">🎭</div><div class="opt-text">Artes, Literatura o Comunicación</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'social')"><div class="opt-icon">📜</div><div class="opt-text">Historia, Filosofía, Ética o Derecho</div></div>
+        </div>
+        <div class="quiz-nav"><button class="quiz-btn-back" onclick="backQ(1)">← Atrás</button><div class="quiz-counter">2 / 10</div><button class="quiz-btn-next" onclick="nextQ(3)" id="btn2" disabled>Siguiente →</button></div>
+      </div>
+
+      <!-- PREGUNTA 3 -->
+      <div class="quiz-step" id="q3">
+        <div class="quiz-q-num">Pregunta 3 de 10</div>
+        <div class="quiz-question">¿Cómo te describes mejor al trabajar en equipo?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="selectOpt(this,'tech')"><div class="opt-icon">🧩</div><div class="opt-text">Soy el que resuelve los problemas técnicos o analiza datos</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'health')"><div class="opt-icon">💆</div><div class="opt-text">Cuido que el equipo esté bien, escucho y apoyo emocionalmente</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'biz')"><div class="opt-icon">📋</div><div class="opt-text">Organizo, lidero, delego tareas y busco resultados</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'arts')"><div class="opt-icon">🌈</div><div class="opt-text">Aporto ideas creativas y diseño cómo presentar el trabajo</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'social')"><div class="opt-icon">🗣️</div><div class="opt-text">Soy el mediador, el que convence y mantiene la armonía</div></div>
+        </div>
+        <div class="quiz-nav"><button class="quiz-btn-back" onclick="backQ(2)">← Atrás</button><div class="quiz-counter">3 / 10</div><button class="quiz-btn-next" onclick="nextQ(4)" id="btn3" disabled>Siguiente →</button></div>
+      </div>
+
+      <!-- PREGUNTA 4 -->
+      <div class="quiz-step" id="q4">
+        <div class="quiz-q-num">Pregunta 4 de 10</div>
+        <div class="quiz-question">Si pudieras pasar un día trabajando en cualquier lugar, ¿cuál elegirías?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="selectOpt(this,'tech')"><div class="opt-icon">🖥️</div><div class="opt-text">Una empresa de tecnología o laboratorio de innovación</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'health')"><div class="opt-icon">🏥</div><div class="opt-text">Un hospital, clínica, laboratorio o centro de nutrición</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'biz')"><div class="opt-icon">🏢</div><div class="opt-text">Una empresa, banco, startup o agencia de marketing</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'arts')"><div class="opt-icon">🎬</div><div class="opt-text">Un estudio de diseño, producción audiovisual o agencia creativa</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'social')"><div class="opt-icon">⚖️</div><div class="opt-text">Un juzgado, escuela, organización social o gobierno</div></div>
+        </div>
+        <div class="quiz-nav"><button class="quiz-btn-back" onclick="backQ(3)">← Atrás</button><div class="quiz-counter">4 / 10</div><button class="quiz-btn-next" onclick="nextQ(5)" id="btn4" disabled>Siguiente →</button></div>
+      </div>
+
+      <!-- PREGUNTA 5 -->
+      <div class="quiz-step" id="q5">
+        <div class="quiz-q-num">Pregunta 5 de 10</div>
+        <div class="quiz-question">¿Cuál de estas frases te describe mejor?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="selectOpt(this,'tech')"><div class="opt-icon">🔬</div><div class="opt-text">"Me fascina entender cómo funcionan las cosas por dentro"</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'health')"><div class="opt-icon">❤️</div><div class="opt-text">"Me importa el bienestar de las personas y quiero contribuir a su salud"</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'biz')"><div class="opt-icon">🚀</div><div class="opt-text">"Quiero tener mi propio negocio o llegar a ser directivo"</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'arts')"><div class="opt-icon">✨</div><div class="opt-text">"Necesito expresarme y dejar huella a través de la creatividad"</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'social')"><div class="opt-icon">🌍</div><div class="opt-text">"Quiero cambiar la sociedad, hacer justicia o educar a otros"</div></div>
+        </div>
+        <div class="quiz-nav"><button class="quiz-btn-back" onclick="backQ(4)">← Atrás</button><div class="quiz-counter">5 / 10</div><button class="quiz-btn-next" onclick="nextQ(6)" id="btn5" disabled>Siguiente →</button></div>
+      </div>
+
+      <!-- PREGUNTA 6 -->
+      <div class="quiz-step" id="q6">
+        <div class="quiz-q-num">Pregunta 6 de 10</div>
+        <div class="quiz-question">¿Qué tipo de retos prefieres enfrentar?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="selectOpt(this,'tech')"><div class="opt-icon">⚡</div><div class="opt-text">Resolver problemas lógicos, bugs o retos matemáticos</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'health')"><div class="opt-icon">🩺</div><div class="opt-text">Diagnosticar, prevenir enfermedades o mejorar la calidad de vida</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'biz')"><div class="opt-icon">📈</div><div class="opt-text">Hacer crecer un negocio, mejorar ventas o lanzar un producto</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'arts')"><div class="opt-icon">🖌️</div><div class="opt-text">Diseñar algo bello o crear experiencias que emocionen</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'social')"><div class="opt-icon">📣</div><div class="opt-text">Convencer, negociar, enseñar o defender los derechos de alguien</div></div>
+        </div>
+        <div class="quiz-nav"><button class="quiz-btn-back" onclick="backQ(5)">← Atrás</button><div class="quiz-counter">6 / 10</div><button class="quiz-btn-next" onclick="nextQ(7)" id="btn6" disabled>Siguiente →</button></div>
+      </div>
+
+      <!-- PREGUNTA 7 -->
+      <div class="quiz-step" id="q7">
+        <div class="quiz-q-num">Pregunta 7 de 10</div>
+        <div class="quiz-question">¿Qué tipo de ambiente laboral prefieres?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="selectOpt(this,'tech')"><div class="opt-icon">🏠</div><div class="opt-text">Home office, individual, enfocado en proyectos digitales</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'health')"><div class="opt-icon">👥</div><div class="opt-text">Dinámico, con contacto directo con personas y emergencias</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'biz')"><div class="opt-icon">🏙️</div><div class="opt-text">Corporativo, con reuniones, viajes y toma de decisiones importantes</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'arts')"><div class="opt-icon">🎪</div><div class="opt-text">Libre, flexible, estudio propio o agencia creativa</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'social')"><div class="opt-icon">🏛️</div><div class="opt-text">Institucional, con impacto en la comunidad o en la justicia</div></div>
+        </div>
+        <div class="quiz-nav"><button class="quiz-btn-back" onclick="backQ(6)">← Atrás</button><div class="quiz-counter">7 / 10</div><button class="quiz-btn-next" onclick="nextQ(8)" id="btn7" disabled>Siguiente →</button></div>
+      </div>
+
+      <!-- PREGUNTA 8 -->
+      <div class="quiz-step" id="q8">
+        <div class="quiz-q-num">Pregunta 8 de 10</div>
+        <div class="quiz-question">¿Cuál sería tu forma ideal de aprender?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="selectOpt(this,'tech')"><div class="opt-icon">🖥️</div><div class="opt-text">Practicando en computadora, laboratorios o proyectos técnicos</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'health')"><div class="opt-icon">🔭</div><div class="opt-text">Haciendo prácticas clínicas, disecciones o trabajo de campo</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'biz')"><div class="opt-icon">📚</div><div class="opt-text">Casos de estudio, simulaciones de negocio y trabajo en equipo</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'arts')"><div class="opt-icon">🎓</div><div class="opt-text">Talleres, exposiciones, creación libre y retroalimentación</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'social')"><div class="opt-icon">🗺️</div><div class="opt-text">Debates, viajes de estudio, trabajo comunitario y lectura</div></div>
+        </div>
+        <div class="quiz-nav"><button class="quiz-btn-back" onclick="backQ(7)">← Atrás</button><div class="quiz-counter">8 / 10</div><button class="quiz-btn-next" onclick="nextQ(9)" id="btn8" disabled>Siguiente →</button></div>
+      </div>
+
+      <!-- PREGUNTA 9 -->
+      <div class="quiz-step" id="q9">
+        <div class="quiz-q-num">Pregunta 9 de 10</div>
+        <div class="quiz-question">¿Qué tipo de impacto quieres tener en la sociedad?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="selectOpt(this,'tech')"><div class="opt-icon">🌐</div><div class="opt-text">Desarrollar tecnología que cambie el mundo y automatice procesos</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'health')"><div class="opt-icon">💚</div><div class="opt-text">Salvar vidas, mejorar la salud pública o la calidad de vida</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'biz')"><div class="opt-icon">💰</div><div class="opt-text">Generar empleos, riqueza y transformar la economía local</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'arts')"><div class="opt-icon">🎶</div><div class="opt-text">Inspirar emociones, preservar la cultura y crear belleza</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'social')"><div class="opt-icon">⚖️</div><div class="opt-text">Defender derechos, combatir la desigualdad o transformar la educación</div></div>
+        </div>
+        <div class="quiz-nav"><button class="quiz-btn-back" onclick="backQ(8)">← Atrás</button><div class="quiz-counter">9 / 10</div><button class="quiz-btn-next" onclick="nextQ(10)" id="btn9" disabled>Siguiente →</button></div>
+      </div>
+
+      <!-- PREGUNTA 10 -->
+      <div class="quiz-step" id="q10">
+        <div class="quiz-q-num">Pregunta 10 de 10</div>
+        <div class="quiz-question">¿Cuál es tu mayor fortaleza personal?</div>
+        <div class="quiz-options">
+          <div class="quiz-opt" onclick="selectOpt(this,'tech')"><div class="opt-icon">🧠</div><div class="opt-text">Lógica, análisis y precisión para resolver problemas complejos</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'health')"><div class="opt-icon">🫀</div><div class="opt-text">Empatía, paciencia y vocación de servicio</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'biz')"><div class="opt-icon">🏆</div><div class="opt-text">Liderazgo, ambición y capacidad de convencer</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'arts')"><div class="opt-icon">🌟</div><div class="opt-text">Creatividad, sensibilidad estética e imaginación desbordante</div></div>
+          <div class="quiz-opt" onclick="selectOpt(this,'social')"><div class="opt-icon">🤲</div><div class="opt-text">Comunicación, justicia social y capacidad de escuchar</div></div>
+        </div>
+        <div class="quiz-nav"><button class="quiz-btn-back" onclick="backQ(9)">← Atrás</button><div class="quiz-counter">10 / 10</div><button class="quiz-btn-next" onclick="showResult()" id="btn10" disabled>Ver mi resultado 🎯</button></div>
+      </div>
+
+      <!-- RESULTADO -->
+      <div class="quiz-result" id="quizResult">
+        <div class="result-icon" id="resultIcon">🎯</div>
+        <div class="result-title" id="resultTitle">Tu perfil vocacional</div>
+        <div class="result-subtitle" id="resultSubtitle"></div>
+        <div class="result-cards" id="resultCards"></div>
+        <button class="quiz-restart-btn" onclick="restartQuiz()">🔄 Repetir test</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FUNCIONES -->
+<section class="features-section" id="funciones">
+  <div class="feat-inner">
+    <div class="reveal">
+      <p class="sec-tag">Productos y funciones</p>
+      <h2 class="sec-h2">Todo lo que necesitas en la app</h2>
+      <p class="sec-p">Toca cada función para ver cómo te ayuda a elegir tu futuro académico en Reynosa.</p>
+    </div>
+    <div class="feat-grid reveal">
+      <div class="feat-card" onclick="toggleFeat(this)">
+        <div class="feat-card-header"><div class="feat-icon">🗺️</div><h3>Mapas interactivos</h3><p class="feat-desc">Ubica y navega a cualquier plantel de Reynosa en tiempo real. ¡Pruébalo aquí!</p></div>
+        <div class="feat-expand-btn">Ver mapa en vivo <span class="farrow">▼</span></div>
+        <div class="feat-card-body"><div class="feat-body-inner">
+          <div class="map-controls">
+            <button class="map-ctrl-btn active" onclick="changeMap('all',this);event.stopPropagation()">Todos</button>
+            <button class="map-ctrl-btn" onclick="changeMap('pub',this);event.stopPropagation()">Prepas públicas</button>
+            <button class="map-ctrl-btn" onclick="changeMap('uni',this);event.stopPropagation()">Universidades</button>
+          </div>
+          <div class="feat-map-wrap"><iframe id="mainMapIframe" src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d57743.5!2d-98.31!3d26.07!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sescuelas+preparatorias+universidades+Reynosa+Tamaulipas!5e0!3m2!1ses!2smx!4v1711469874000!5m2!1ses!2smx" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          <div class="feat-items" style="margin-top:.8rem">
+            <div class="feat-item"><div class="feat-item-dot"></div><p>Mapa en tiempo real con tu ubicación actual.</p></div>
+            <div class="feat-item"><div class="feat-item-dot"></div><p>Rutas en auto, transporte público o a pie.</p></div>
+            <div class="feat-item"><div class="feat-item-dot"></div><p>Horarios y fechas de inscripción por plantel.</p></div>
+          </div>
+        </div></div>
+      </div>
+      <div class="feat-card" onclick="toggleFeat(this)">
+        <div class="feat-card-header"><div class="feat-icon">📋</div><h3>Catálogo de carreras</h3><p class="feat-desc">120+ carreras en Reynosa con mapa curricular, campo laboral y perfil de egreso.</p></div>
+        <div class="feat-expand-btn">Ver detalle <span class="farrow">▼</span></div>
+        <div class="feat-card-body"><div class="feat-body-inner"><div class="feat-items">
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Más de 120 carreras actualizadas ciclo 2025-2026.</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Campo laboral con sueldos promedio en el noreste.</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Perfil de egreso: qué sabrás hacer al terminar.</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Filtros por área: salud, tecnología, negocios, humanidades.</p></div>
+        </div></div></div>
+      </div>
+      <div class="feat-card" onclick="toggleFeat(this)">
+        <div class="feat-card-header"><div class="feat-icon">⚖️</div><h3>Comparador de planteles</h3><p class="feat-desc">Compara hasta 3 instituciones con costos, becas, duración y reputación.</p></div>
+        <div class="feat-expand-btn">Ver detalle <span class="farrow">▼</span></div>
+        <div class="feat-card-body"><div class="feat-body-inner"><div class="feat-items">
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Costo mensual y total de la carrera en cada plantel.</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Becas: porcentaje, requisitos y vigencia.</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Comparte tu comparación por WhatsApp.</p></div>
+        </div></div></div>
+      </div>
+      <div class="feat-card" onclick="toggleFeat(this)">
+        <div class="feat-card-header"><div class="feat-icon">📅</div><h3>Calendario de eventos</h3><p class="feat-desc">Exámenes de admisión, ferias universitarias, talleres y propedéuticos.</p></div>
+        <div class="feat-expand-btn">Ver detalle <span class="farrow">▼</span></div>
+        <div class="feat-card-body"><div class="feat-body-inner"><div class="feat-items">
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Exámenes: CENEVAL, EXANI y pruebas propias de cada plantel.</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Ferias universitarias en UAT, TecMilenio, CONALEP y más.</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Alertas y recordatorios personalizables.</p></div>
+        </div></div></div>
+      </div>
+      <div class="feat-card" onclick="toggleFeat(this)">
+        <div class="feat-card-header"><div class="feat-icon">💬</div><h3>Asesoría personalizada</h3><p class="feat-desc">Chat con orientadores y psicólogos vocacionales en tiempo real. 100% gratis.</p></div>
+        <div class="feat-expand-btn">Ver detalle <span class="farrow">▼</span></div>
+        <div class="feat-card-body"><div class="feat-body-inner"><div class="feat-items">
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Psicólogos certificados de la región noreste.</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Chat en vivo Lun-Sáb, 8 AM – 8 PM.</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Sesiones de video-orientación disponibles.</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>100% gratuito para todos los usuarios.</p></div>
+        </div></div></div>
+      </div>
+    <div class="feat-card" onclick="toggleFeat(this)">
+        <div class="feat-card-header"><div class="feat-icon">🎥</div><h3>Cápsulas informativas</h3><p class="feat-desc">Videos cortos con testimonios y guías de admisión de planteles de Reynosa.</p></div>
+        <div class="feat-expand-btn">Ver detalle <span class="farrow">▼</span></div>
+        <div class="feat-card-body"><div class="feat-body-inner"><div class="feat-items">
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Videos 2-5 min: "Un día en la UAT", "Cómo es CONALEP".</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Testimonios de egresados reales de Reynosa.</p></div>
+          <div class="feat-item"><div class="feat-item-dot"></div><p>Descargables sin internet. Subtítulos en español.</p></div>
+        </div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPO -->
+<section id="equipo" class="team-section">
+  <div class="reveal">
+    <p class="sec-tag" style="justify-content:center;display:flex">El equipo</p>
+    <h2 class="sec-h2">Integrantes del proyecto</h2>
+    <p class="sec-p" style="margin:0 auto">Grupo 602-B · Módulo V · Maestro: Luis Fernando Jasso Anaya</p>
+  </div>
+  <div class="team-grid reveal">
+    <div class="team-card"><div class="t-avatar">JP</div><h4>Jenis Paola</h4><span>Benito Quiala</span></div>
+    <div class="team-card"><div class="t-avatar">JA</div><h4>Jaimeth Alejandra</h4><span>Castellanos Martínez</span></div>
+    <div class="team-card"><div class="t-avatar">KP</div><h4>Karla Paola</h4><span>Pardenilla González</span></div>
+    <div class="team-card"><div class="t-avatar">JJ</div><h4>Jorge Joel</h4><span>Valencia Fernández</span></div>
+  </div>
+</section>
+
+<footer>
+  <p><strong>TALENT-APP</strong> · Tu brújula para el futuro académico en Reynosa, Tamaulipas</p>
+  <p style="margin-top:.4rem">Grupo 602-B · Módulo V · Maestro: Luis Fernando Jasso Anaya</p>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible')}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// School filter & toggle
+function filterSchools(cat,btn){
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.school-card').forEach(c=>{
+    const show=cat==='all'||c.dataset.cat===cat;
+    c.style.display=show?'':'none';
+    if(!show)c.classList.remove('open');
+  });
+}
+function toggleCard(card){card.classList.toggle('open')}
+function toggleFeat(card){card.classList.toggle('fopen')}
+
+// Map switcher
+const mapUrls={
+  all:"https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d57743.5!2d-98.31!3d26.07!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sescuelas+preparatorias+universidades+Reynosa+Tamaulipas!5e0!3m2!1ses!2smx!4v1711469874000!5m2!1ses!2smx",
+  pub:"https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d57743.5!2d-98.31!3d26.07!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sCBTis+COBAT+CONALEP+CECYTE+Reynosa!5e0!3m2!1ses!2smx!4v1711469874001!5m2!1ses!2smx",
+  uni:"https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d57743.5!2d-98.31!3d26.07!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sUAT+UVM+TecMilenio+UMAN+universidad+Reynosa!5e0!3m2!1ses!2smx!4v1711469874002!5m2!1ses!2smx"
+};
+function changeMap(type,btn){
+  document.querySelectorAll('.map-ctrl-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('mainMapIframe').src=mapUrls[type];
+}
+
+// ========== QUIZ ==========
+const scores={tech:0,health:0,biz:0,arts:0,social:0};
+let currentQ=1;
+
+function selectOpt(el,cat){
+  const parent=el.closest('.quiz-step');
+  parent.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('selected'));
+  el.classList.add('selected');
+  // store score
+  const qNum=parseInt(parent.id.replace('q',''));
+  // reset previous score for this question
+  el.dataset.cat=cat;
+  // enable next btn
+  const btn=document.getElementById('btn'+qNum);
+  if(btn)btn.disabled=false;
+  // save selection
+  parent.dataset.selected=cat;
+}
+
+function nextQ(n){
+  const prev=document.getElementById('q'+(n-1));
+  const cat=prev.dataset.selected;
+  if(cat)scores[cat]++;
+  showStep(n);
+  currentQ=n;
+  document.getElementById('quizProgress').style.width=(n*10)+'%';
+}
+
+function backQ(n){
+  // undo score
+  const cur=document.getElementById('q'+(n+1));
+  const cat=cur.dataset.selected;
+  if(cat&&scores[cat]>0)scores[cat]--;
+  showStep(n);
+  currentQ=n;
+  document.getElementById('quizProgress').style.width=(n*10)+'%';
+}
+
+function showStep(n){
+  document.querySelectorAll('.quiz-step').forEach(s=>s.classList.remove('active'));
+  const step=document.getElementById('q'+n);
+  if(step)step.classList.add('active');
+}
+
+function showResult(){
+  // count last question
+  const last=document.getElementById('q10');
+  const cat=last.dataset.selected;
+  if(cat)scores[cat]++;
+  document.getElementById('quizProgress').style.width='100%';
+
+  // find winner
+  const top=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const winner=top[0][0];
+
+  const profiles={
+    tech:{icon:'💻',title:'Perfil Tecnológico & Científico',sub:'Tienes una mente analítica y te apasiona resolver problemas con lógica. Las carreras STEM son tu camino natural.',cards:[
+      {icon:'🤖',name:'Ing. en Sistemas / Computación',school:'TecMilenio · ICEST',match:'95%'},
+      {icon:'⚙️',name:'Ing. Industrial / Mecatrónica',school:'UAT · UTTNorte · CONALEP',match:'91%'},
+      {icon:'📊',name:'Ing. en Ciencia de Datos',school:'TecMilenio Campus Reynosa',match:'88%'},
+      {icon:'🔬',name:'QFB / Ing. Química',school:'UAT Reynosa-Rhode',match:'82%'},
+    ]},
+    health:{icon:'🩺',title:'Perfil Salud & Bienestar',sub:'Tienes vocación de servicio y empatía genuina. Naciste para cuidar y mejorar la vida de las personas.',cards:[
+      {icon:'💊',name:'Medicina',school:'UMAN · UIN · UAT Reynosa',match:'96%'},
+      {icon:'🦷',name:'Odontología',school:'UMAN Campus Reynosa',match:'93%'},
+      {icon:'🥗',name:'Nutrición y Bienestar',school:'TecMilenio Reynosa',match:'90%'},
+      {icon:'🏥',name:'Enfermería / Fisioterapia',school:'UVM · UMAN · UIN',match:'87%'},
+    ]},
+    biz:{icon:'📈',title:'Perfil Empresarial & Liderazgo',sub:'Eres ambicioso, estratégico y te mueve transformar ideas en resultados. El mundo de los negocios te espera.',cards:[
+      {icon:'💼',name:'Admón. de Empresas',school:'UAT · UVM · TecMilenio · UMAN',match:'95%'},
+      {icon:'🌐',name:'Negocios Internacionales',school:'UAT Reynosa · TecMilenio',match:'92%'},
+      {icon:'📊',name:'Contaduría Pública',school:'UAT · UMAN · Atlántico',match:'88%'},
+      {icon:'📢',name:'Mercadotecnia Digital',school:'UVM Campus Reynosa',match:'85%'},
+    ]},
+    arts:{icon:'🎨',title:'Perfil Creativo & Cultural',sub:'Tienes una sensibilidad especial y necesitas expresarte. La creatividad es tu superpoder más poderoso.',cards:[
+      {icon:'🖥️',name:'Diseño Gráfico / Multimedia',school:'ICEST · ITACE · Reynosa',match:'94%'},
+      {icon:'📢',name:'Comunicación y Medios',school:'UIN · UMAN Reynosa',match:'90%'},
+      {icon:'🎬',name:'Producción Audiovisual',school:'Plataformas en línea + UIN',match:'86%'},
+      {icon:'📚',name:'Lic. en Letras / Literatura',school:'UAT Reynosa',match:'81%'},
+    ]},
+    social:{icon:'⚖️',title:'Perfil Humanista & Social',sub:'Te mueven la justicia, la educación y el cambio social. Tienes don de gentes y vocación de servicio público.',cards:[
+      {icon:'⚖️',name:'Derecho',school:'UAT · UVM · UMAN · Atlántico',match:'96%'},
+      {icon:'🧠',name:'Psicología',school:'UIN · Atlántico · UMAN',match:'93%'},
+      {icon:'📚',name:'Ciencias de la Educación',school:'UPN 285 · UMAN Reynosa',match:'89%'},
+      {icon:'🌍',name:'Trabajo Social',school:'UAT Unidad Reynosa',match:'84%'},
+    ]}
+  };
+
+  const p=profiles[winner];
+  document.getElementById('resultIcon').textContent=p.icon;
+  document.getElementById('resultTitle').textContent=p.title;
+  document.getElementById('resultSubtitle').textContent=p.sub;
+
+  const cardsHtml=p.cards.map(c=>`
+    <div class="result-card">
+      <h4>${c.icon} ${c.name} <span class="result-match">${c.match}</span></h4>
+      <p>📍 ${c.school}</p>
+    </div>`).join('');
+  document.getElementById('resultCards').innerHTML=cardsHtml;
+
+  // hide steps, show result
+  document.querySelectorAll('.quiz-step').forEach(s=>s.classList.remove('active'));
+  const r=document.getElementById('quizResult');
+  r.classList.add('active');
+  r.style.display='block';
+}
+
+function restartQuiz(){
+  scores.tech=scores.health=scores.biz=scores.arts=scores.social=0;
+  currentQ=1;
+  document.getElementById('quizResult').classList.remove('active');
+  document.getElementById('quizResult').style.display='none';
+  document.querySelectorAll('.quiz-step').forEach(s=>{
+    s.classList.remove('active');
+    delete s.dataset.selected;
+    s.querySelectorAll('.quiz-opt').forEach(o=>o.classList.remove('selected'));
+  });
+  document.querySelectorAll('.quiz-btn-next').forEach(b=>b.disabled=true);
+  document.getElementById('q1').classList.add('active');
+  document.getElementById('quizProgress').style.width='10%';
+}
+</script>
+</body>
+</html>
